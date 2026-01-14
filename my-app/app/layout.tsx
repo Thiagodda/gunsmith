@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/theme-provider";
-import Link from "next/link";
-import { NavigationMenu, NavigationMenuItem, NavigationMenuLink, NavigationMenuTrigger } from "@/components/ui/navigation-menu";
+// import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,15 +33,8 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <NavigationMenu>
-            <NavigationMenuItem>
-              <NavigationMenuLink asChild>
-                <Link href="/docs">Guns</Link>
-              </NavigationMenuLink>
-            </NavigationMenuItem>
-          </NavigationMenu>
-
           <main className="mx-auto max-w-7xl px-4 py-6">
+
             {children}
           </main>
         </ThemeProvider>
