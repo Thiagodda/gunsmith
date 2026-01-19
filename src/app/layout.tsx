@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/ui/theme-provider";
-// import Link from "next/link";
+import { NavigationMenu, NavigationMenuItem } from "@/components/ui/navigation-menu";
+import Link from "next/link";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+        <header>
+          <div className="items-center">
+            <NavigationMenu>
+              <NavigationMenuItem>
+                <Link href="/">Home</Link>
+              </NavigationMenuItem>
+              <NavigationMenuItem>
+                <Link href="/weapons">Weapons</Link>
+              </NavigationMenuItem>
+            </NavigationMenu>
+          </div>
+        </header>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

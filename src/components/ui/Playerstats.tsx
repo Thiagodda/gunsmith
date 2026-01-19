@@ -4,42 +4,14 @@ import { useState } from "react"
 import Image from "next/image"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
+import { usePlayerStats } from "@/hooks/usePlayerStats"
+import { DropdownMenu, DropdownMenuItem, DropdownMenuContent, DropdownMenuCheckboxItem, DropdownMenuTrigger } from "./dropdown-menu"
 
-type Weapon = {
-    id: string
-    weaponName: string
-    type: string
-    image: string
-    kills: number
-    accuracy: string
-}
-
-type PlayerResponse = {
-    userId: string
-    userName: string
-    platform: string
-    hasResults: boolean
-    weapons: Weapon[]
-}
 
 export default function PlayerStats() {
+
     const [playerName, setPlayerName] = useState("")
-    const [data, setData] = useState<PlayerResponse | null>(null)
-    const [loading, setLoading] = useState(false)
-
-    async function handleSubmit() {
-        if (!playerName) return
-
-        setLoading(true)
-
-        const res = await fetch(
-            `https://api.gametools.network/bf6/stats/?categories=multiplayer&raw=false&format_values=true&name=${playerName}&platform=pc&skip_battlelog=true`
-        )
-
-        const json: PlayerResponse = await res.json()
-        setData(json)
-        setLoading(false)
-    }
+    const { data, loading, error, getPlayerStats } = usePlayerStats()
 
     return (
         <div className="flex flex-col gap-6">
@@ -50,10 +22,25 @@ export default function PlayerStats() {
                     value={playerName}
                     onChange={(e) => setPlayerName(e.target.value)}
                 />
-                <Button onClick={handleSubmit} disabled={loading} variant="outline">
+                <DropdownMenu>
+                    <DropdownMenuTrigger><Button variant="outline">Open</Button></DropdownMenuTrigger>
+                    <DropdownMenuContent>
+                        <DropdownMenuCheckboxItem>Xbox</DropdownMenuCheckboxItem>
+                    </DropdownMenuContent>
+                </DropdownMenu>
+                <Button
+                    onClick={() => getPlayerStats(playerName)}
+                    disabled={loading}
+                >
                     {loading ? "Loading..." : "Go"}
                 </Button>
             </div>
+
+            {error && (
+                <p className="text-sm text-red-500">
+                    {error}
+                </p>
+            )}
 
             {/* Player Info */}
             {data?.hasResults && (
